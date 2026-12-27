@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CHAPTER="${1:-}"
+
+if [[ -z "$CHAPTER" || ! -f "$ROOT/chapters/$CHAPTER/code/example.py" ]]; then
+  printf 'Usage: %s <chapter-directory>\n\nAvailable chapters:\n' "$0" >&2
+  find "$ROOT/chapters" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort >&2
+  exit 2
+fi
+
+export PYTHONPATH="$ROOT/src"
+exec "$ROOT/.venv/bin/python" "$ROOT/chapters/$CHAPTER/code/example.py"

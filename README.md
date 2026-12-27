@@ -8,8 +8,32 @@ A runnable Python 3.12 textbook for interview revision. The project uses a small
 ./scripts/setup
 ./scripts/doctor
 ./scripts/test
+./scripts/run-examples
+```
+
+Run one chapter's colocated example:
+
+```bash
+./scripts/run-chapter 04-iterators-generators
+```
+
+Start the FastAPI server separately:
+
+```bash
 ./scripts/run
 ```
+
+## Where the code is
+
+The repository intentionally has two code layers:
+
+```text
+chapters/<chapter>/code/example.py   small runnable example beside the lesson
+src/python_mastery/                  reusable application-quality implementation
+tests/                               executable behavior and edge cases
+```
+
+Every chapter README links directly to its example, canonical source, and tests. You can therefore learn in the chapter folder and then inspect how the same concept fits a normal Python package.
 
 ## Current chapter order
 
