@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ ! -x "$ROOT/.venv/bin/python" ]]; then
+  printf '[missing] virtual environment. Run ./scripts/setup first.\n' >&2
+  exit 1
+fi
+"$ROOT/.venv/bin/python" --version
+"$ROOT/.venv/bin/python" - <<'PY'
+import fastapi
+import pytest
+print(f"fastapi={fastapi.__version__}")
+print(f"pytest={pytest.__version__}")
+PY
