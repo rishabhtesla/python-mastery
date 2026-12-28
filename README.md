@@ -52,8 +52,14 @@ Every chapter README links directly to its example, canonical source, and tests.
 
 ## Textbook contract
 
-Each chapter has a detailed explanation, exercises, concrete solution notes, interview revision, five-minute review, source code and automated tests. Comments explain invariants, ownership, failure boundaries and trade-offs.
+Each runnable foundation chapter has a detailed explanation, exercises, concrete solution notes, interview revision, five-minute review, source code, and automated tests. Comments explain invariants, ownership, failure boundaries, and trade-offs.
+
+## Advanced path and honest status
+
+Chapters 01–10 are the repository's runnable Python foundation. The [Advanced Modules](docs/advanced/README.md) provide detailed, offline-first study material for the next experienced-interview topics. They are written guides, not additional runnable chapter packs, and they add no live cloud credentials, database services, containers, or undeclared dependencies.
+
+Use [Coverage Map](COVERAGE_MAP.md) to connect interview prompts to existing chapters and advanced guides, [Senior Interview Playbook](SENIOR_INTERVIEW_PLAYBOOK.md) for concise model answers, and [PROGRESS.md](PROGRESS.md) for granular learner checkpoints.
 
 ## Scope
 
-This foundation reaches FastAPI. The roadmap continues through PostgreSQL, SQLAlchemy, Alembic, authentication, background work, multiprocessing, advanced asyncio, packaging, linting, type checking, Docker and cloud deployment.
+The runnable foundation reaches FastAPI request/response validation and a local SQLite persistence example. Written advanced coverage addresses Python execution/object model; data structures, I/O, and security; asyncio, threads, and processes; PostgreSQL, SQLAlchemy, and migrations; production FastAPI/security/contracts; testing, type checking, and observability; packaging, performance, and delivery; and senior scenarios. PostgreSQL, SQLAlchemy, Alembic, Docker, Kubernetes, cloud deployment, and production observability remain deliberately **not runnable locally** in this repository. A local test or simulation does not prove those production behaviors.
